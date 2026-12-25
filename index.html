@@ -1,181 +1,257 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiet Garden | Where Serenity Grows</title>
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-    <meta name="description" content="Quiet Garden, a fictional botanical shop painted in watercolour. A landing page built with HTML and CSS and without a single photograph.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiet Garden, flower shop</title>
+  <meta name="description" content="Quiet Garden: flowers, seeds and old pots in a small teal shop.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/icon.png" type="image/png" sizes="180x180">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <link rel="canonical" href="https://bytiagodev.github.io/quiet-garden/">
+  <meta property="og:title" content="Quiet Garden, flower shop">
+  <meta property="og:description" content="Flowers, seeds and old pots, behind a teal door.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bytiagodev.github.io/quiet-garden/">
+  <meta property="og:image" content="https://bytiagodev.github.io/quiet-garden/images/share.jpg">
+  <meta name="theme-color" content="#fdeaef">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rosario:ital,wght@0,400..700;1,400..700&family=Mrs+Saint+Delafield&family=Sansita+Swashed:wght@400..900&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261225">
 </head>
 <body>
+  <a class="skip" href="#window">Skip to the shop window</a>
+  <header class="top">
+    <nav aria-label="Main">
+      <a href="#window">Window</a>
+      <a href="#month">Rose</a>
+      <a href="#story">Story</a>
+      <a href="#journal">Journal</a>
+      <a href="#letter">Letter</a>
+    </nav>
+    <button class="btn basket-btn" data-open="basket">Basket <span id="count">0</span></button>
+  </header>
 
-    <header>
-        <nav class="navbar-center" aria-label="Main">
-            <ul class="nav-links">
-                <li><a href="#hero">Sanctuary</a></li>
-                <li><a href="#features">The Seedlings</a></li>
-                <li><a href="#seasonal-bloom">The Bloom</a></li>
-            </ul>
-
-            <div class="logo">
-                <img src="images/logo.webp" alt="Quiet Garden" width="420" height="280">
-            </div>
-
-            <ul class="nav-links">
-                <li><a href="#about">The Roots</a></li>
-                <li><a href="#journal">Field Observations</a></li>
-                <li><a href="#newsletter">Seeds of Thought</a></li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero" id="hero">
-            <img src="images/shop.webp" alt="Watercolour of the Quiet Garden shopfront: teal walls and a pink awning under a tree in blossom" class="hero-img" width="1000" height="1000">
-            <div class="hero-content">
-                <h1 class="hero-title">Quiet Garden</h1>
-                <p class="hero-text">WHERE SERENITY GROWS</p>
-                <a href="#features" class="btn-primary">Explore the Garden</a>
-            </div>
-        </section>
-
-        <section class="features-section" id="features">
-            <div class="section-intro">
-                <h2 class="subtitle">Hand-picked Treasures</h2>
-            </div>
-            
-            <div class="bento-grid">
-                <div class="feature bento-item-large">
-                    <div class="feature-content">
-                        <h3>Tiny Plants</h3>
-                        <p>Small decorative pots for quiet corners.</p>
-                    </div>
-                    <img src="images/tiny-plants.webp" alt="Watercolour of a small fern in a terracotta pot" class="bento-mini-img" width="800" height="800" loading="lazy" decoding="async">
-                </div>
-
-                <div class="feature pink-wash">
-                    <div class="feature-content">
-                        <h3>DIY Kits</h3>
-                        <p>Nurture from seed to bloom.</p>
-                    </div>
-                    <img src="images/diy-gardening-kits.webp" alt="Watercolour of a trowel, a watering can and a packet of seeds" class="bento-mini-img" width="640" height="640" loading="lazy" decoding="async">
-                </div>
-
-                <div class="feature teal-wash">
-                    <div class="feature-content">
-                        <h3>Painted Pots</h3>
-                        <p>Ceramics in pastel tones.</p>
-                    </div>
-                    <img src="images/hand-painted-pots.webp" alt="Watercolour of a ceramic pot painted with pink roses" class="bento-mini-img" width="640" height="640" loading="lazy" decoding="async">
-                </div>
-
-                <div class="feature tall-wash">
-                    <div class="feature-content">
-                        <h3>Pressed Art</h3>
-                        <p>Everlasting petals framed in wood.</p>
-                    </div>
-                    <img src="images/pressed-flower-art.webp" alt="Watercolour of pressed pansies and a fern on aged paper" class="bento-mini-img" width="640" height="640" loading="lazy" decoding="async">
-                </div>
-
-                <div class="feature seed-wash">
-                    <div class="feature-content">
-                        <h3>Seed Library</h3>
-                        <p>Rare wildflower blends.</p>
-                    </div>
-                    <img src="images/seed-library.webp" alt="Watercolour of a seed envelope ringed with wildflowers" class="bento-mini-img" width="640" height="640" loading="lazy" decoding="async">
-                </div>
-            </div>
-        </section>
-
-        <section class="seasonal-bloom" id="seasonal-bloom">
-            <div class="bloom-container">
-                <div class="bloom-visual">
-                    <img src="images/rose.webp" alt="Watercolour of a red rose" class="floating-flower" width="700" height="700" loading="lazy" decoding="async">
-                </div>
-                <div class="bloom-card">
-                    <span class="tag">Monthly Muse</span>
-                    <h2>The Crimson Heirloom</h2>
-                    <p>Inspired by the high sun of a midsummer garden. These roses are selected for their brilliant, light-catching petals and saturated edges, 
-                    acting as a living reminder of the energy and pulse found in nature’s quietest corners.</p>
-                    <a href="#newsletter" class="btn-outline">Reserve a Bloom</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="about-section" id="about">
-    <div class="about-paper-texture">
-        <div class="about-content">
-            <h2>Our Story</h2>
-            <p>Quiet Garden began as a single, dusty corner in a sun-drenched painting studio. We believe that every flower is one of nature's own deliberate brushstrokes, a quiet masterpiece meant to bring sanctuary to the modern home.</p>
-            <p>What started as a personal collection of rare seedlings has grown into a curated gallery of botanical art. Our mission remains simple: to reconnect the urban soul with the slow, grounding rhythm of the earth, one leaf at a time.</p>
-            <img src="images/signature.webp" alt="The founder's signature" class="signature" width="700" height="163" loading="lazy" decoding="async">
-        </div>
-    </div>
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-words">
+        <h1>Quiet Garden</h1>
+        <p class="lead">Flowers, seeds and old pots, behind a teal door.</p>
+        <p class="sign" id="sign">Tuesday to Friday 10:00 to 18:00, Saturday 10:00 to 14:00</p>
+        <a class="btn big" href="#window">Look in the window</a>
+      </div>
+      <img class="shop" src="images/shopfront.webp" width="1500" height="1500" alt="Watercolour of the shop: teal walls, a pink awning with the name Quiet Garden, a window full of pots, and a tree in blossom" fetchpriority="high">
     </section>
 
-        <section class="journal-section" id="journal">
-    <div class="section-header">
-        <h2>Field Journal</h2>
-        <p>Notes from the garden path</p>
+    <section class="wall" id="window" aria-labelledby="window-t">
+      <h2 id="window-t">In the window</h2>
+      <ul class="panes">
+        <li class="pane" data-id="cactus" data-name="Turkeyhead cactus" data-cents="1600">
+          <img src="images/cactus.webp" width="841" height="1000" alt="A ribbed cactus with one bright pink flower." loading="lazy">
+          <div>
+            <h3>Turkeyhead cactus</h3>
+            <p>Small, spiny and in flower.</p>
+            <p class="price">€16</p>
+            <p class="acts"><button class="btn" data-add="cactus">Add to basket</button><button class="link" data-open="d-cactus" aria-label="More about Turkeyhead cactus">More</button></p>
+          </div>
+        </li>
+        <li class="pane" data-id="poppy" data-name="California poppies" data-cents="350">
+          <img src="images/poppy.webp" width="772" height="1000" alt="A bunch of orange and yellow California poppies." loading="lazy">
+          <div>
+            <h3>California poppies</h3>
+            <p>A packet of seeds for two square metres.</p>
+            <p class="price">€3.50</p>
+            <p class="acts"><button class="btn" data-add="poppy">Add to basket</button><button class="link" data-open="d-poppy" aria-label="More about California poppies">More</button></p>
+          </div>
+        </li>
+        <li class="pane" data-id="pot" data-name="Pot with a name" data-cents="4500" data-stock="1">
+          <img src="images/pot.webp" width="866" height="850" alt="A yellow and brown glazed flowerpot with a name written on it inside a garland." loading="lazy">
+          <div>
+            <h3>Pot with a name</h3>
+            <p>Old glazed clay, with a name and a garland.</p>
+            <p class="price">€45</p>
+            <p class="acts"><button class="btn" data-add="pot">Add to basket</button><button class="link" data-open="d-pot" aria-label="More about Pot with a name">More</button></p>
+          </div>
+        </li>
+        <li class="pane" data-id="glass" data-name="Glass pot and saucer" data-cents="3800" data-stock="1">
+          <img src="images/glass.webp" width="1000" height="724" alt="A pale teal glass flowerpot with two handles, standing in a glass saucer." loading="lazy">
+          <div>
+            <h3>Glass pot and saucer</h3>
+            <p>Pale teal glass with two handles.</p>
+            <p class="price">€38</p>
+            <p class="acts"><button class="btn" data-add="glass">Add to basket</button><button class="link" data-open="d-glass" aria-label="More about Glass pot and saucer">More</button></p>
+          </div>
+        </li>
+        <li class="pane" data-id="narcissus" data-name="Narcissus bulbs" data-cents="600">
+          <img src="images/narcissus.webp" width="817" height="1000" alt="A white narcissus drawn whole, from the bulb to the flowers." loading="lazy">
+          <div>
+            <h3>Narcissus bulbs</h3>
+            <p>Five bulbs. White flowers in spring.</p>
+            <p class="price">€6</p>
+            <p class="acts"><button class="btn" data-add="narcissus">Add to basket</button><button class="link" data-open="d-narcissus" aria-label="More about Narcissus bulbs">More</button></p>
+          </div>
+        </li>
+        <li class="pane" data-id="can" data-name="Clay watering can" data-cents="6000" data-stock="1">
+          <img src="images/can.webp" width="1200" height="980" alt="A brown glazed clay watering can with figures on its side, on a round wooden table." loading="lazy">
+          <div>
+            <h3>Clay watering can</h3>
+            <p>Brown glaze, with figures on the side.</p>
+            <p class="price">€60</p>
+            <p class="acts"><button class="btn" data-add="can">Add to basket</button><button class="link" data-open="d-can" aria-label="More about Clay watering can">More</button></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="month" id="month" aria-labelledby="month-t">
+      <img src="images/roses.webp" width="950" height="1200" alt="Pink cabbage roses in a round vase, painted on black" loading="lazy">
+      <div class="board">
+        <p>Rose of the month</p>
+        <h2 id="month-t">The painters’ rose</h2>
+        <p>An old cabbage rose. Painters used it so often that the French call it <i lang="fr">rose des peintres</i>.</p>
+        <p class="tip">Cut two centimetres off the stem, at an angle, and change the water every other day.</p>
+        <p class="board-price">€6 a stem</p>
+        <p data-id="rose" data-name="Painters’ rose" data-cents="600"><button class="btn chalk" data-add="rose">Reserve a stem</button></p>
+      </div>
+    </section>
+
+    <section class="story" id="story" aria-labelledby="story-t">
+      <div>
+        <h2 id="story-t">Our story</h2>
+        <p>The shop was my painting studio first. I kept flowers there so I had something to paint. One morning a neighbour knocked and asked what I wanted for the cactus.</p>
+        <p>The old pots come from fairs. I still paint in the back room, so if nobody is at the counter, call out.</p>
+        <p class="signature">Amélia Ramos</p>
+      </div>
+      <dl class="hours">
+        <div><dt>Tuesday to Friday</dt><dd>10:00 to 18:00</dd></div>
+        <div><dt>Saturday</dt><dd>10:00 to 14:00</dd></div>
+        <div><dt>Sunday and Monday</dt><dd>Closed</dd></div>
+      </dl>
+    </section>
+
+    <section class="journal" id="journal" aria-labelledby="journal-t">
+      <h2 id="journal-t">Field journal</h2>
+      <article>
+        <img src="images/maple.webp" width="678" height="1000" alt="Bare maple branches covered in small red flowers" loading="lazy">
+        <div>
+          <p class="date">21 March</p>
+          <h3>The maple by the gate</h3>
+          <p>It has flowered. Red, and not a leaf in sight.</p>
+          <details><summary>Read the entry</summary>
+            <p>Most people walk past, because they expect a flower to look like a rose. These are small red tufts, right on the bare branch. I went out to sweep the pavement and stood under it with the broom instead.</p>
+            <p>A woman on her way to work stopped too. We did not say much. She came back at lunch and bought the cactus.</p>
+            <p>If you want to see it red, come before the leaves do.</p>
+          </details>
+        </div>
+      </article>
+      <article>
+        <img src="images/willow.webp" width="698" height="1000" alt="Two stems of pussy willow with soft grey catkins" loading="lazy">
+        <div>
+          <p class="date">14 February</p>
+          <h3>Catkins</h3>
+          <p>The creek is full of pussy willow, so I cut six stems for the window.</p>
+          <details><summary>Read the entry</summary>
+            <p>They are standing in a pot with no water. Dry, they stay as they are for years. In water they flower, drop yellow dust on everything and are finished in a week.</p>
+            <p>Everyone who comes in strokes them. Nobody asks first.</p>
+            <p>I have stopped trying to sell them. They get more visitors than I do.</p>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="letter" id="letter" aria-labelledby="letter-t">
+      <div><h2 id="letter-t">The Seedling Letter</h2>
+      <p>One letter a month: what to sow, what is in the window, and what went wrong in the back room.</p></div>
+      <form id="form" novalidate>
+        <label for="email">Your email</label>
+        <div><input id="email" type="email" autocomplete="email" required aria-describedby="note"><button class="btn">Send me the letter</button></div>
+        <p id="note" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Quiet Garden is an invented shop. Nothing here is for sale.</p>
+    <p>Paintings from the National Gallery of Art and the Smithsonian American Art Museum.</p>
+    <p>Made by <a href="https://bytiago.com/en/">Tiago Teixeira</a></p>
+  </footer>
+
+  <dialog id="d-cactus" class="product" aria-labelledby="t-cactus">
+    <button class="close" data-close aria-label="Close">×</button>
+    <img src="images/cactus.webp" width="841" height="1000" alt="" loading="lazy">
+    <div>
+      <h2 id="t-cactus">Turkeyhead cactus</h2>
+      <p class="price">€16</p>
+      <p>Small, spiny and in flower.</p>
+      <ul><li>Water it when the soil is dry, then leave it alone.</li><li>Full sun. A south window is best.</li><li>The flowers come in late spring.</li></ul>
+      <button class="btn" data-add="cactus" data-close>Add to basket</button>
     </div>
-
-    <div class="journal-container">
-        <article class="journal-row">
-            <div class="journal-visual">
-                <div class="journal-img-tape tape-pink">
-                    <img src="images/the-morning-mist.webp" alt="Watercolour of a pink maple branch with dew on its leaves" width="760" height="760" loading="lazy" decoding="async">
-                </div>
-            </div>
-            <div class="journal-text">
-                <span class="date">January 16</span>
-                <h3>The Morning Mist</h3>
-                <p>How the dew settles on the pink Japanese tree... it feels as though the garden is breathing in the silver light.</p>
-                <a href="#journal" class="read-note">View Entry</a>
-            </div>
-        </article>
-
-        <article class="journal-row">
-            <div class="journal-visual">
-                <div class="journal-img-tape tape-teal">
-                    <img src="images/mixing-teal-pigments.webp" alt="Watercolour of two teal ceramic shards beside a grey river stone" width="760" height="760" loading="lazy" decoding="async">
-                </div>
-            </div>
-            <div class="journal-text">
-                <span class="date">February 14</span>
-                <h3>Mixing Teal Pigments</h3>
-                <p>Finding the perfect shade for our ceramic collection. We found a stone by the creek that matched the sky exactly.</p>
-                <a href="#journal" class="read-note">View Entry</a>
-            </div>
-        </article>
+  </dialog>
+  <dialog id="d-poppy" class="product" aria-labelledby="t-poppy">
+    <button class="close" data-close aria-label="Close">×</button>
+    <img src="images/poppy.webp" width="772" height="1000" alt="" loading="lazy">
+    <div>
+      <h2 id="t-poppy">California poppies</h2>
+      <p class="price">€3.50</p>
+      <p>A packet of seeds for two square metres.</p>
+      <ul><li>Sow them straight into the ground in autumn or early spring. They dislike being moved.</li><li>Poor soil and full sun suit them.</li><li>The flowers close at night and on grey days.</li></ul>
+      <button class="btn" data-add="poppy" data-close>Add to basket</button>
     </div>
-</section>
-
-        <section class="newsletter" id="newsletter">
-            <div class="newsletter-blob">
-                <h2>The Seedling Letter</h2>
-                <p>Receive a monthly "watercolor" digital wallpaper and garden tips.</p>
-                <form class="newsletter-form">
-                    <label for="newsletter-email" class="sr-only">Email address</label>
-                    <input type="email" id="newsletter-email" name="email" placeholder="Your email address" autocomplete="email" required>
-                    <button type="submit">Join the Peace</button>
-                </form>
-                <p class="newsletter-note" role="status" hidden>Thank you. Your first letter is on its way.</p>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-    <div class="footer-content">
-        <img src="images/footer-logo.webp" alt="Quiet Garden" class="footer-logo-img" width="640" height="212" loading="lazy" decoding="async">
-        <p>&copy; 2026. A quiet corner where the light hits the leaves.</p>
+  </dialog>
+  <dialog id="d-pot" class="product" aria-labelledby="t-pot">
+    <button class="close" data-close aria-label="Close">×</button>
+    <img src="images/pot.webp" width="866" height="850" alt="" loading="lazy">
+    <div>
+      <h2 id="t-pot">Pot with a name</h2>
+      <p class="price">€45</p>
+      <p>Old glazed clay, with a name and a garland.</p>
+      <ul><li>The name is Leah. I bought the pot at a fair and nobody there knew her.</li><li>No hole in the bottom, so keep the plant in a plastic pot inside it.</li><li>There is only one.</li></ul>
+      <button class="btn" data-add="pot" data-close>Add to basket</button>
     </div>
-</footer>
-
-    <script src="script.js"></script>
+  </dialog>
+  <dialog id="d-glass" class="product" aria-labelledby="t-glass">
+    <button class="close" data-close aria-label="Close">×</button>
+    <img src="images/glass.webp" width="1000" height="724" alt="" loading="lazy">
+    <div>
+      <h2 id="t-glass">Glass pot and saucer</h2>
+      <p class="price">€38</p>
+      <p>Pale teal glass with two handles.</p>
+      <ul><li>Good for bulbs, because you can watch the roots.</li><li>Rinse it when the glass goes green.</li><li>There is only one.</li></ul>
+      <button class="btn" data-add="glass" data-close>Add to basket</button>
+    </div>
+  </dialog>
+  <dialog id="d-narcissus" class="product" aria-labelledby="t-narcissus">
+    <button class="close" data-close aria-label="Close">×</button>
+    <img src="images/narcissus.webp" width="817" height="1000" alt="" loading="lazy">
+    <div>
+      <h2 id="t-narcissus">Narcissus bulbs</h2>
+      <p class="price">€6</p>
+      <p>Five bulbs. White flowers in spring.</p>
+      <ul><li>Plant them in autumn, three times as deep as the bulb is tall.</li><li>Leave the leaves until they turn yellow. They feed next year’s flower.</li><li>Keep the bulbs away from cats and dogs. They are poisonous.</li></ul>
+      <button class="btn" data-add="narcissus" data-close>Add to basket</button>
+    </div>
+  </dialog>
+  <dialog id="d-can" class="product" aria-labelledby="t-can">
+    <button class="close" data-close aria-label="Close">×</button>
+    <img src="images/can.webp" width="1200" height="980" alt="" loading="lazy">
+    <div>
+      <h2 id="t-can">Clay watering can</h2>
+      <p class="price">€60</p>
+      <p>Brown glaze, with figures on the side.</p>
+      <ul><li>Heavy even when it is empty. Use both hands.</li><li>Keep it indoors. Clay cracks in the frost.</li><li>There is only one.</li></ul>
+      <button class="btn" data-add="can" data-close>Add to basket</button>
+    </div>
+  </dialog>
+  <dialog id="basket" aria-labelledby="basket-t">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h2 id="basket-t">Your basket</h2>
+    <ul id="lines"></ul>
+    <p class="total" id="total"></p>
+    <button class="btn big" id="pay">Go to the counter</button>
+    <p id="pay-note" role="status"></p>
+  </dialog>
+  <p class="toast" id="toast" role="status"></p>
+  <script src="shop.js?v=20261225"></script>
 </body>
 </html>

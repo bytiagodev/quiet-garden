@@ -1,49 +1,51 @@
 <div align="center">
 
-![Quiet Garden Banner](banner.svg)
+![Quiet Garden: a teal shop with a pink awning and pots of flowers outside](images/share.jpg)
 
-*A landing page for a flower shop that does not exist, built without a single photograph.*
-
-**[Open the page](https://bytiagodev.github.io/quiet-garden/)**
+**[Visit the shop](https://bytiagodev.github.io/quiet-garden/)**
 
 </div>
 
-<br>
+Quiet Garden is an invented flower shop. It sells flowers, seeds and old pots, and has a working basket, a rose of the month and a journal. Nothing is for sale and the page sends nothing anywhere.
 
-### the constraint
+## How it works
 
-I wanted to build a landing page for a fictional flower shop called Quiet Garden, and I did not want stock photos anywhere in it. Instead of hunting for the right Unsplash images, I used watercolour illustrations for every visual on the page: the logo, the storefront, the products, the journal entries, even the founder's signature. The goal was a site that reads like a painted journal rather than a template, using HTML and CSS to do the work.
+**The page looks like the shop.** The colours come from the painting of the shopfront. The products sit behind window panes under a striped awning, and the rose of the month is written on a chalkboard. The awning is one CSS gradient, cut into scallops with a mask.
 
-### making paint stick to a web page
+**The door sign knows the time.** It reads the visitor's clock and says "Open until 18:00", or when the shop opens next.
 
-Dropping an illustration onto a coloured card gives you a sticker with a hard edge. `mix-blend-mode: multiply` gives you paint. The white in the illustration drops away and the card's colour wash comes through the brushwork, so the image looks applied to the surface rather than placed on top of it. A fixed pseudo-element carries a handmade paper texture across the whole page at 20% opacity, which ties every section to the same sheet.
+**The basket.** Prices are stored in cents, so sums never pick up rounding errors. The basket is kept in the browser with `localStorage`. The two old pots and the watering can are single items, so the basket holds one of each.
 
-### what the CSS is carrying
+**The windows.** Product details and the basket are `<dialog>` elements. The browser closes them with Escape and returns the focus to the button that opened them.
 
-**Blob shapes.** The product cards use a multi-value border-radius for an organic, uneven outline. No SVG, no clip-path, just:
+**Without JavaScript** the products, prices, opening hours and journal are all still there. The buttons that would do nothing are hidden.
 
-`border-radius: 40% 60% 70% 30% / 50% 40% 60% 50%;`
+It is plain HTML, CSS and JavaScript, with no build step.
 
-**Watercolour reveals.** Elements start blurred, shifted down and slightly scaled back. An IntersectionObserver adds a class as they enter the viewport, and CSS clears the blur over 1.5s so they spread into focus rather than fade in. The hidden state only exists while scripts run, so with JavaScript off the whole page is there, and with reduced motion on everything appears at once.
+## Tests
 
-**The hero wash.** Two radial gradients, pink and teal, sit on a layer behind the hero, and a mask fades that layer out at the bottom, so the colour soaks away into the paper instead of stopping at a line.
+```
+node --test
+```
 
-**Journal cards.** The blog images sit in white padded cards rotated a couple of degrees off true. A `::before` pseudo-element makes a strip of pink or teal tape across the top edge.
+They check the door sign at opening and closing time, the basket's sums, that every price on the page matches the price in the basket, and that every picture and link exists. They run on every push.
 
-**The about section.** That card is rotated by -0.8 degrees, so it rests on the page like paper on a desk instead of snapping to the grid.
+## Pictures
 
-### what it is made of
+The shopfront was generated with AI, and its signs were lettered afterwards. The others are paintings from two museums, free to use under CC0. I cropped them, and whitened the paper behind the first five.
 
-Plain HTML and CSS, with about thirty-five lines of JavaScript for the reveals and the newsletter form. The illustrations are WebP files sized to the layout and the paper texture is served from the repo, so the only thing loaded from elsewhere is one Google Font for the decorative headings.
+| Picture | Painting | Artist |
+|---|---|---|
+| Cactus | [Turkeyhead Cactus](https://americanart.si.edu/collections/search/artwork/?id=26404) | Mary Vaux Walcott |
+| Poppies | [California Poppy](https://americanart.si.edu/collections/search/artwork/?id=25922) | Mary Vaux Walcott |
+| Yellow pot | [Pa. German Flower Vase](https://www.nga.gov/artworks/15652), c. 1937 | Max Soltmann |
+| Glass pot | [Flower Pot and Base](https://www.nga.gov/artworks/23674), c. 1937 | Janet Riza |
+| Narcissus | [Narcissus calathinus](https://www.nga.gov/artworks/205897), 1802/1816 | Pierre-Joseph Redouté |
+| Watering can | [Pa. German Watering Can](https://www.nga.gov/artworks/25120), c. 1936 | Margaret Stottlemeyer |
+| Roses | [Pink Roses in a Vase](https://www.nga.gov/artworks/140352), 1838 | Attributed to Pierre-Joseph Redouté |
+| Maple | [Red Maple](https://americanart.si.edu/collections/search/artwork/?id=26269) | Mary Vaux Walcott |
+| Pussy willow | [Pussy Willow](https://americanart.si.edu/collections/search/artwork/?id=26246) | Mary Vaux Walcott |
 
-The paper texture is Handmade Paper by Le Marquis, from [Transparent Textures](https://www.transparenttextures.com/).
+The Walcott paintings are in the Smithsonian American Art Museum. The others are in the National Gallery of Art, Washington.
 
-<br>
-
-<div align="center">
-
-*A quiet corner where the light hits the leaves.*
-
-More work, and the projects that came after this one: [bytiago.com](https://bytiago.com/en/)
-
-</div>
+More of my work: [bytiago.com](https://bytiago.com/en/)
