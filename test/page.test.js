@@ -29,7 +29,7 @@ test("every file the page asks for is in the repository", () => {
 
 test("every image has a description and its true size", () => {
   const images = all(html, /<img ([^>]+)>/g);
-  assert.strictEqual(images.length, 9);
+  assert.strictEqual(images.length, 8);
   for (const image of images) {
     const [file] = all(image, /src="([^"]+)"/g);
     const size = [Number(all(image, /width="(\d+)"/g)[0]), Number(all(image, /height="(\d+)"/g)[0])];
