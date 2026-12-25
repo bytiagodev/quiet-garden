@@ -1,49 +1,41 @@
-<div align="center">
+![A crown imperial standing on dark soil, with a line showing its bulb goes 30 cm deep](share.png)
 
-![Quiet Garden Banner](banner.svg)
+# Quiet Garden
 
-*A landing page for a flower shop that does not exist, built without a single photograph.*
+Seven garden flowers: when to plant each one, and how deep.
 
-**[Open the page](https://bytiagodev.github.io/quiet-garden-landing-page/)**
+**[Open the page](https://bytiagodev.github.io/quiet-garden/)**
 
-</div>
+Each flower stands on the soil, and a line under it shows how deep to plant it. The lines are drawn to scale, 6 pixels for every centimetre, so you can see that a crown imperial goes three times deeper than a crocus.
 
-<br>
+## How it works
 
-### the constraint
+**Pictures without a box.** The paintings are prints on old, yellowed paper. I cleaned the paper to white, and `mix-blend-mode: multiply` does the rest: multiplying a colour by white leaves it unchanged, so the white disappears and only the flower shows. The same crown imperial works on yellow and on white.
 
-I wanted to build a landing page for a fictional flower shop called Quiet Garden, and I did not want stock photos anywhere in it. Instead of hunting for the right Unsplash images, I used watercolour illustrations for every visual on the page: the logo, the storefront, the products, the journal entries, even the founder's signature. The goal was a site that reads like a painted journal rather than a template, using HTML and CSS to do the work.
+**Depths to scale.** Each plant carries two numbers in the HTML:
 
-### making paint stick to a web page
+```html
+<li class="plant" style="--stem: .052; --cm: 20">
+```
 
-Dropping an illustration onto a coloured card gives you a sticker with a hard edge. `mix-blend-mode: multiply` gives you paint. The white in the illustration drops away and the card's colour wash comes through the brushwork, so the image looks applied to the surface rather than placed on top of it. A fixed pseudo-element carries a handmade paper texture across the whole page at 20% opacity, which ties every section to the same sheet.
+`--cm` is the planting depth. CSS multiplies it by 6 pixels to draw the line. `--stem` says how far the stem is from the middle of the painting, so the line starts where the stem ends.
 
-### what the CSS is carrying
+**Growing on scroll.** The flowers rise out of the soil as they come into view. This is a CSS scroll animation (`animation-timeline: view()`). Browsers without it show the flowers standing still, and so does the page when your system asks for less motion.
 
-**Blob shapes.** The product cards use a multi-value border-radius for an organic, uneven outline. No SVG, no clip-path, just:
+**No JavaScript.** Plain HTML and CSS, with the fonts and pictures in the repository.
 
-`border-radius: 40% 60% 70% 30% / 50% 40% 60% 50%;`
+## Tests
 
-**Watercolour reveals.** Elements start blurred, shifted down and slightly scaled back. An IntersectionObserver adds a class as they enter the viewport, and CSS clears the blur over 1.5s so they spread into focus rather than fade in. The hidden state only exists while scripts run, so with JavaScript off the whole page is there, and with reduced motion on everything appears at once.
+```sh
+node --test
+```
 
-**The hero wash.** Two radial gradients, pink and teal, sit on a layer behind the hero, and a mask fades that layer out at the bottom, so the colour soaks away into the paper instead of stopping at a line.
+The tests check that every line is as long as its label says, that every picture has a description and its true size, that the links lead somewhere, and that the colours are readable. They run on every push and need nothing installed except Node.
 
-**Journal cards.** The blog images sit in white padded cards rotated a couple of degrees off true. A `::before` pseudo-element makes a strip of pink or teal tape across the top edge.
+## Sources
 
-**The about section.** That card is rotated by -0.8 degrees, so it rests on the page like paper on a desk instead of snapping to the grid.
+- **Paintings:** Pierre-Joseph Redouté, *Choix des plus belles fleurs*, Paris, 1827 to 1833. Plates [8](https://www.flickr.com/photos/biodivlibrary/7851403200), [10](https://www.flickr.com/photos/biodivlibrary/7851405394), [17](https://www.flickr.com/photos/biodivlibrary/7851412142), [35](https://www.flickr.com/photos/biodivlibrary/7851429834), [59](https://www.flickr.com/photos/biodivlibrary/7851452748), [63](https://www.flickr.com/photos/biodivlibrary/7851455956) and [100](https://www.flickr.com/photos/biodivlibrary/7851487576), scanned by the Biodiversity Heritage Library. Public domain.
+- **Planting dates and depths:** the Royal Horticultural Society ([crown imperial](https://www.rhs.org.uk/plants/crown-imperial/growing-guide), [daffodil](https://www.rhs.org.uk/plants/daffodils/growing-guide), [tulip](https://www.rhs.org.uk/plants/tulip/growing-guide), [hyacinth](https://www.rhs.org.uk/plants/hyacinth/growing-guide), [saffron](https://www.rhs.org.uk/herbs/saffron), [dahlia](https://www.rhs.org.uk/plants/dahlia/growing-guide), [tiger flower](https://www.rhs.org.uk/plants/93864/tigridia-pavonia/details)) and [Gardeners' World](https://www.gardenersworld.com/plants/guide-to-bulb-planting-depths/). They are for the British climate.
+- **Font:** [Asap](https://github.com/Omnibus-Type/Asap), under the SIL Open Font License.
 
-### what it is made of
-
-Plain HTML and CSS, with about thirty-five lines of JavaScript for the reveals and the newsletter form. The illustrations are WebP files sized to the layout and the paper texture is served from the repo, so the only thing loaded from elsewhere is one Google Font for the decorative headings.
-
-The paper texture is Handmade Paper by Le Marquis, from [Transparent Textures](https://www.transparenttextures.com/).
-
-<br>
-
-<div align="center">
-
-*A quiet corner where the light hits the leaves.*
-
-More work, and the projects that came after this one: [bytiago.com](https://bytiago.com/en/)
-
-</div>
+Made by [Tiago Teixeira](https://bytiago.com/en/).
