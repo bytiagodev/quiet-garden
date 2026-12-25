@@ -20,7 +20,11 @@ Quiet Garden is an invented flower shop. It sells flowers, seeds and old pots, a
 
 **Without JavaScript** the products, prices, opening hours and journal are all still there. The buttons that would do nothing are hidden.
 
-It is plain HTML, CSS and JavaScript, with no build step.
+It is plain HTML, CSS and JavaScript.
+
+## Running it
+
+Open `index.html` in a browser. There is nothing to install.
 
 ## Tests
 
